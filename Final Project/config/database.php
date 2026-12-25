@@ -1,9 +1,9 @@
 <?php
 // Database connection configuration
-$host = "localhost";
-$dbname = "university_file_system";
-$username = "root";  // Change in production
-$password = "";      // Change in production
+$host = getenv("DB_HOST") ?: "localhost";
+$dbname = getenv("DB_NAME") ?: "university_file_system";
+$username = getenv("DB_USER") ?: "root";  // Change in production
+$password = getenv("DB_PASSWORD") ?: "";      // Change in production
 
 // Create connection
 try {

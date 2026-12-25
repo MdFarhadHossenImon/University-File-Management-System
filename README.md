@@ -12,6 +12,10 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![XAMPP](https://img.shields.io/badge/Runs%20on-XAMPP-FB7A24?logo=xampp&logoColor=white)
 
+### 🚀 [Run it in GitHub Codespaces](https://codespaces.new/MdFarhadHossenImon/University-File-Management-System)
+
+Opens a ready-made copy with PHP and MySQL. You need a free GitHub account, and the first start takes a few minutes.
+
 </div>
 
 ---
@@ -71,10 +75,19 @@ users (admin | user)
 
 ## 🚀 Getting Started
 
-### Prerequisites
-- [XAMPP](https://www.apachefriends.org/) (or any Apache + PHP 7.4+ + MySQL stack)
+### Quick start with Docker
 
-### Installation
+```bash
+git clone https://github.com/MdFarhadHossenImon/University-File-Management-System.git
+cd University-File-Management-System
+docker compose up --build
+```
+
+Open **http://localhost:8080** and sign in with a demo account below.
+
+### Set up with XAMPP
+
+You need [XAMPP](https://www.apachefriends.org/) (or any Apache + PHP 7.4+ + MySQL stack)
 
 1. **Clone** the repo into your web root (for XAMPP that is `htdocs`):
    ```bash
@@ -101,6 +114,8 @@ users (admin | user)
 ## 📂 Project Structure
 
 ```text
+docker-compose.yml         # App + database for Docker and Codespaces
+Dockerfile
 Final Project/
 ├── index.php              # Redirects to login or dashboard
 ├── dashboard.php          # Main UI: filters, file grid, preview, upload modal

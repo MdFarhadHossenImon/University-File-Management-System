@@ -12,10 +12,10 @@ $fileTypeFilter = isset($_GET['fileType']) ? $_GET['fileType'] : null;
 
 // Build the query
 $query = "
-    SELECT f.*, c.name as course_name, t.name as teacher_name, d.name as department_name 
+    SELECT f.*, c.name as course_name, COALESCE(t.name, 'Not assigned') as teacher_name, d.name as department_name 
     FROM files f
     JOIN courses c ON f.course_id = c.id
-    JOIN teachers t ON c.teacher_id = t.id
+    LEFT JOIN teachers t ON c.teacher_id = t.id
     JOIN departments d ON c.department_id = d.id
     WHERE 1=1
 ";

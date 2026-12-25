@@ -72,5 +72,10 @@ INSERT INTO courses (name, department_id, teacher_id) VALUES
 
 -- Insert sample users (password: admin123 and user123)
 INSERT INTO users (username, email, password, role) VALUES
-('admin', 'admin@university.edu', '$2y$10$8KgGm8DJVPViTMpVrjTQAOSW8vVK3Flu/BADmUHVh28ZUUXQrE6ty', 'admin'),
-('student', 'user@university.edu', '$2y$10$hs3C42c7Z76Xvs2R6rN05..Ex/Z37owltBDKDzDT4dCE3WXhSL6xG', 'user');
+('admin', 'admin@university.edu', '$2y$10$M4mAv5qKhIOMtcT3wf5PF..670Mb/.wC4BSsaWvxltdQjoOykdupS', 'admin'),
+('student', 'user@university.edu', '$2y$10$MhBhgZi8RkkPZzrlHA5RzuRnu6wBKHCLuC96aq4oA5RYfVaQgOYg.', 'user');
+
+-- Insert sample files (already in the uploads folder)
+INSERT INTO files (name, type, file_path, year, size, course_id) VALUES
+('Algorithm notes', 'course_outline', 'uploads/68276d9e82801_Algorithm.pdf.pdf', 2025, '1.00 MB', 2),
+('Diode notes', 'course_outline', 'uploads/68276e89f293b_Diode.pdf', 2025, '454.66 KB', 3);

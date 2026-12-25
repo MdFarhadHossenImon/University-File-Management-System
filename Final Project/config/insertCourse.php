@@ -79,10 +79,12 @@ $courses = [
 ];
 
 try {
-    $stmt = $pdo->prepare("INSERT INTO course (name, department_id, teacher_id) VALUES (?, ?, NULL)");
+    // Skips courses that are already there, so the script is safe to run again
+    $stmt = $pdo->prepare("INSERT INTO courses (name, department_id, teacher_id)
+        SELECT ?, ?, NULL FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM courses WHERE name = ? AND department_id = ?)");
 
     foreach ($courses as $course) {
-        $stmt->execute([$course[0], $course[1]]);
+        $stmt->execute([$course[0], $course[1], $course[0], $course[1]]);
     }
 
     echo "Courses inserted successfully!";

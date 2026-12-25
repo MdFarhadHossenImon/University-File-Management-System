@@ -1,13 +1,6 @@
 <?php
 include 'database.php';  // includes your database connection
 
-if ($pdo) {
-    echo "Database connection successful!";
-} else {
-    echo "Database connection failed!";
-}
-exit();
-
 // Departments with IDs
 $departments = [
     1 => 'Computer Science & Engineering',
@@ -42,10 +35,12 @@ try {
     }
 
     // Insert teachers with department_id
-    $stmt = $pdo->prepare("INSERT INTO teachers (name, department_id) VALUES (?, ?)");
+    // Skips teachers that are already there, so the script is safe to run again
+    $stmt = $pdo->prepare("INSERT INTO teachers (name, department_id)
+        SELECT ?, ? FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM teachers WHERE name = ? AND department_id = ?)");
     foreach ($teachers as $deptId => $teacherNames) {
         foreach ($teacherNames as $teacher) {
-            $stmt->execute([$teacher, $deptId]);
+            $stmt->execute([$teacher, $deptId, $teacher, $deptId]);
         }
     }
 
